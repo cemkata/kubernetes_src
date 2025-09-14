@@ -1,0 +1,35 @@
+# hello-kubernetes.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: webcolors-env
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: webcolors-env
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webcolors-env
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webcolors-env
+  template:
+    metadata:
+      labels:
+        app: webcolors-env
+    spec:
+      containers:
+      - name: webcolors-env
+        image: localhost:32000/webcolors_env:latest
+        ports:
+        - containerPort: 80
+        env:
+        - name: COLOR
+          value: "DeepPink"

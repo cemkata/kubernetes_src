@@ -1,0 +1,47 @@
+# hello-kubernetes.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: webcolors-file
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: webcolors-file
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-colors-file.ini
+data:
+  COLOR: 'IndianRed'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webcolors-file
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webcolors-file
+  template:
+    metadata:
+      labels:
+        app: webcolors-file
+    spec:
+      containers:
+      - name: webcolors-file
+        image: localhost:32000/webcolors_file:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: color-configmap
+          mountPath: /etc/web-colors/COLOR
+          subPath: COLOR
+      volumes:
+        - name: color-configmap
+          configMap:
+            name: web-colors-file.ini

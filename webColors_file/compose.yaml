@@ -1,0 +1,12 @@
+volumes:
+  data-vol:
+
+services:
+  web:
+    build: .
+    ports:
+      - "5001:8080"
+    volumes:
+      - type: volume
+        source: data-vol
+        target: /src
